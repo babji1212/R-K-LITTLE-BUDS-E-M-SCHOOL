@@ -4,7 +4,7 @@
 <meta name="description" content="{{ SCHOOL }} - {{ SITE.range_en }}. {{ SITE.recognised }}. {{ SITE.address }}. Admissions are in progress.">
 <meta property="og:title" content="{{ SCHOOL }}"><meta property="og:description" content="{{ SITE.range_en }} · {{ SITE.recognised }}"><meta property="og:type" content="website">{% if has_logo %}<meta property="og:image" content="{{ request.url_root }}static/logo.png">{% endif %}
 <meta name="theme-color" content="#0f766e"><link rel="manifest" href="{{ url_for('manifest') }}"><link rel="apple-touch-icon" href="{{ url_for('static', filename='icon-192.png') }}">
-<script type="application/ld+json">{{ {"@context": "https://schema.org", "@type": "School", "name": SCHOOL, "url": request.url_root, "telephone": SITE.phone, "address": SITE.address, "description": SITE.range_en ~ " - " ~ SITE.recognised}|tojson }}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800;900&family=Noto+Sans+Telugu:wght@400;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="{{ url_for('static', filename='home.css', v='36') }}"></head>
+<script type="application/ld+json">{{ {"@context": "https://schema.org", "@type": "School", "name": SCHOOL, "url": request.url_root, "telephone": SITE.phone, "address": SITE.address, "description": SITE.range_en ~ " - " ~ SITE.recognised}|tojson }}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800;900&family=Noto+Sans+Telugu:wght@400;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="{{ url_for('static', filename='home.css', v='37') }}"></head>
 <body>
 {% import "_art.html" as art %}{{ art.sprite() }}
 <div id="pg"></div>
@@ -94,7 +94,7 @@ play()})();
 
   {% if SITE.about_people %}
   <span class="eye" style="margin-top:56px">Our school family</span><h2 style="font-size:clamp(24px,3.4vw,32px)">Leadership &amp; Team Messages</h2><p class="s">What our management, principal, head master and teachers say about our school.</p>
-  <div class="lm">{% for b in SITE.about_people %}<article class="lm-c">
+  <div class="lm">{% for b in SITE.about_people if b.role|lower != 'teachers' %}<article class="lm-c">
     <figure class="lm-ph">{% if b.photo %}<img src="{{ (b.photo)|media_url }}" alt="{{ b.name }}" loading="lazy">{% else %}<span class="lm-ic">{{ b.icon }}</span>{% endif %}<figcaption><span class="lm-role">{{ b.role }}</span><b>{{ b.name }}</b></figcaption></figure>
     <div class="lm-b"><span class="lm-q" aria-hidden="true">&ldquo;</span><p class="msgtxt">{{ b.message }}</p></div>
   </article>{% endfor %}</div>
@@ -119,12 +119,17 @@ play()})();
 
 {% if teachers %}
 <section id="teachers"><div class="w">
-  <span class="eye">Meet our team</span><h2 data-te="మా ఉపాధ్యాయులు">Our Teachers</h2><p class="s">Choose a class to see the teachers who guide it.</p>
+  <span class="eye">Meet our team</span><h2 data-te="మా ఉపాధ్యాయులు">Our Teachers</h2><p class="s">Browse our teaching team in one place. Select a class to filter the list.</p>
+  {% set teacher_note = namespace(item=none) %}{% for b in SITE.about_people %}{% if b.role|lower == 'teachers' %}{% set teacher_note.item = b %}{% endif %}{% endfor %}
+  {% if teacher_note.item %}<article class="teacher-note">
+    {% if teacher_note.item.photo %}<img class="teacher-note-photo" src="{{ teacher_note.item.photo|media_url }}" alt="{{ teacher_note.item.name }}" loading="lazy">{% else %}<div class="teacher-note-photo teacher-note-icon">{{ teacher_note.item.icon }}</div>{% endif %}
+    <div class="teacher-note-copy"><span class="lm-role">{{ teacher_note.item.role }}</span><h3>{{ teacher_note.item.name }}</h3><p>{{ teacher_note.item.message }}</p></div>
+  </article>{% endif %}
   <div class="chipbar"><button class="cc on" data-c="">All classes</button>{% for c in classes %}<button class="cc" data-c="{{ c }}">{{ c }}</button>{% endfor %}</div>
-  <div class="g">{% for t in teachers %}<div class="c tc" data-cl="{{ t.classes|join('|') }}">
-    <div class="av">{% if t.photo %}<img src="{{ (t.photo)|media_url }}" alt="{{ t.name }}">{% else %}{{ t.name[:1] }}{% endif %}</div>
-    <h3>{{ t.name }}</h3><div class="sj">{{ t.subject }}</div>{% if t.qual %}<p>{{ t.qual }}</p>{% endif %}
-    {% if t.classes %}<div class="cl">{% for c in t.classes %}<span>{{ c }}</span>{% endfor %}</div>{% endif %}</div>{% endfor %}</div>
+  <div class="teacher-rail" aria-label="Scrollable list of teachers">{% for t in teachers %}<article class="c tc" data-cl="{{ t.classes|join('|') }}">
+    <div class="av" aria-hidden="true">{{ t.name[:1] }}</div>
+    <div class="tc-info"><h3>{{ t.name }}</h3><div class="sj">{{ t.subject }}</div>{% if t.qual %}<p>{{ t.qual }}</p>{% endif %}
+    {% if t.classes %}<div class="cl">{% for c in t.classes %}<span>{{ c }}</span>{% endfor %}</div>{% endif %}</div></article>{% endfor %}</div>
   <p class="s" id="tnone" hidden style="margin:26px auto 0">No teachers are listed for this class yet.</p>
 </div></section>
 {% endif %}
