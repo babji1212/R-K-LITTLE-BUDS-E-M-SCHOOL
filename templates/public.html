@@ -94,7 +94,7 @@ play()})();
 
   {% if SITE.about_people %}
   <span class="eye" style="margin-top:56px">Our school family</span><h2 style="font-size:clamp(24px,3.4vw,32px)">Leadership &amp; Team Messages</h2><p class="s">What our management, principal, head master and teachers say about our school.</p>
-  <div class="lm">{% for b in SITE.about_people if b.role|lower != 'teachers' %}<article class="lm-c">
+  <div class="lm">{% for b in SITE.about_people %}<article class="lm-c">
     <figure class="lm-ph">{% if b.photo %}<img src="{{ (b.photo)|media_url }}" alt="{{ b.name }}" loading="lazy">{% else %}<span class="lm-ic">{{ b.icon }}</span>{% endif %}<figcaption><span class="lm-role">{{ b.role }}</span><b>{{ b.name }}</b></figcaption></figure>
     <div class="lm-b"><span class="lm-q" aria-hidden="true">&ldquo;</span><p class="msgtxt">{{ b.message }}</p></div>
   </article>{% endfor %}</div>
@@ -119,17 +119,12 @@ play()})();
 
 {% if teachers %}
 <section id="teachers"><div class="w">
-  <span class="eye">Meet our team</span><h2 data-te="మా ఉపాధ్యాయులు">Our Teachers</h2><p class="s">Browse our teaching team in one place. Select a class to filter the list.</p>
-  {% set teacher_note = namespace(item=none) %}{% for b in SITE.about_people %}{% if b.role|lower == 'teachers' %}{% set teacher_note.item = b %}{% endif %}{% endfor %}
-  {% if teacher_note.item %}<article class="teacher-note">
-    {% if teacher_note.item.photo %}<img class="teacher-note-photo" src="{{ teacher_note.item.photo|media_url }}" alt="{{ teacher_note.item.name }}" loading="lazy">{% else %}<div class="teacher-note-photo teacher-note-icon">{{ teacher_note.item.icon }}</div>{% endif %}
-    <div class="teacher-note-copy"><span class="lm-role">{{ teacher_note.item.role }}</span><h3>{{ teacher_note.item.name }}</h3><p>{{ teacher_note.item.message }}</p></div>
-  </article>{% endif %}
+  <span class="eye">Meet our team</span><h2 data-te="మా ఉపాధ్యాయులు">Our Teachers</h2><p class="s">Choose a class to see the teachers who guide it.</p>
   <div class="chipbar"><button class="cc on" data-c="">All classes</button>{% for c in classes %}<button class="cc" data-c="{{ c }}">{{ c }}</button>{% endfor %}</div>
-  <div class="teacher-rail" aria-label="Scrollable list of teachers">{% for t in teachers %}<article class="c tc" data-cl="{{ t.classes|join('|') }}">
-    <div class="av" aria-hidden="true">{{ t.name[:1] }}</div>
-    <div class="tc-info"><h3>{{ t.name }}</h3><div class="sj">{{ t.subject }}</div>{% if t.qual %}<p>{{ t.qual }}</p>{% endif %}
-    {% if t.classes %}<div class="cl">{% for c in t.classes %}<span>{{ c }}</span>{% endfor %}</div>{% endif %}</div></article>{% endfor %}</div>
+  <div class="teacher-track" id="teacherTrack" aria-label="Teachers for selected class">{% for t in teachers %}<div class="c tc" data-cl="{{ t.classes|join('|') }}">
+    <div class="av">{% if t.photo %}<img src="{{ (t.photo)|media_url }}" alt="{{ t.name }}">{% else %}{{ t.name[:1] }}{% endif %}</div>
+    <h3>{{ t.name }}</h3><div class="sj">{{ t.subject }}</div>{% if t.qual %}<p>{{ t.qual }}</p>{% endif %}
+    {% if t.classes %}<div class="cl">{% for c in t.classes %}<span>{{ c }}</span>{% endfor %}</div>{% endif %}</div>{% endfor %}</div></div>
   <p class="s" id="tnone" hidden style="margin:26px auto 0">No teachers are listed for this class yet.</p>
 </div></section>
 {% endif %}
@@ -239,9 +234,18 @@ document.getElementById('mx').onclick=closeOv;ov.onclick=e=>{if(e.target===ov)cl
 document.getElementById('lc').onclick=()=>lbx.classList.remove('on');lbx.onclick=e=>{if(e.target===lbx)lbx.classList.remove('on')};
 document.getElementById('lp').onclick=()=>openLb(ci-1);document.getElementById('ln').onclick=()=>openLb(ci+1);
 addEventListener('keydown',e=>{if(e.key==='Escape'){if(lbx.classList.contains('on'))lbx.classList.remove('on');else closeOv()}else if(lbx.classList.contains('on')){if(e.key==='ArrowLeft')openLb(ci-1);if(e.key==='ArrowRight')openLb(ci+1)}});
-document.querySelectorAll('.cc').forEach(b=>b.onclick=()=>{document.querySelectorAll('.cc').forEach(x=>x.classList.remove('on'));b.classList.add('on');const c=b.dataset.c;let n=0;
- document.querySelectorAll('.tc').forEach(t=>{const ok=!c||t.dataset.cl.split('|').includes(c);t.classList.toggle('hide',!ok);if(ok){n++;t.style.animation='none';void t.offsetWidth;t.style.animation='up .45s both'}});
- const none=document.getElementById('tnone');if(none)none.hidden=n>0});
+document.querySelectorAll('.cc').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('.cc').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+ const chosen=(b.dataset.c||'').trim().toUpperCase();let n=0;
+ document.querySelectorAll('#teacherTrack .tc').forEach(t=>{
+   const assigned=(t.dataset.cl||'').split('|').map(x=>x.trim().toUpperCase()).filter(Boolean);
+   const ok=!chosen||assigned.includes(chosen);
+   t.hidden=!ok;t.classList.toggle('hide',!ok);
+   if(ok){n++;t.style.animation='none';void t.offsetWidth;t.style.animation='up .35s both'}
+ });
+ const none=document.getElementById('tnone');if(none)none.hidden=n>0;
+ const track=document.getElementById('teacherTrack');if(track){track.scrollLeft=0;track.scrollIntoView({behavior:'smooth',block:'start'});}
+}));
 const nl=[...document.querySelectorAll('nav a.ni')],nm={};nl.forEach(a=>nm[a.getAttribute('href').slice(1)]=a);
 const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){nl.forEach(l=>l.classList.remove('on'));if(nm[e.target.id])nm[e.target.id].classList.add('on')}}),{rootMargin:'-35% 0px -60% 0px'});
 Object.keys(nm).forEach(id=>{const el=document.getElementById(id);if(el)spy.observe(el)});
