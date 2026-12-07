@@ -250,7 +250,8 @@ document.querySelectorAll('.cc').forEach(b=>b.addEventListener('click',()=>{
    if(ok){n++;t.style.animation='none';void t.offsetWidth;t.style.animation='up .35s both'}
  });
  const none=document.getElementById('tnone');if(none)none.hidden=n>0;
- const track=document.getElementById('teacherTrack');if(track){track.scrollLeft=0;track.scrollIntoView({behavior:'smooth',block:'start'});}
+ const track=document.getElementById('teacherTrack');if(track){track.scrollLeft=0;}
+ // Keep the page position stable when a class is selected. Avoid scrolling the carousel to the top, which hides the Teachers heading and exposes Results.
 }));
 const teacherTrack=document.getElementById('teacherTrack');
 if(teacherTrack){
