@@ -136,3 +136,191 @@ body.lg-parent{
 }
 @media(max-width:380px){.lg-parent .lg-card{padding:23px 18px 21px}.lg-parent .parent-kicker{font-size:9px}}
 
+
+
+/* ==========================================================
+   SCHOOL HOME-PAGE MATCHED LOGIN EXPERIENCE — refresh 2026
+   Uses the actual public-site palette: teal, aqua, orange,
+   golden yellow, blue and green. Forms and routes unchanged.
+   ========================================================== */
+:root{
+  --school-teal:#0f766e;
+  --school-aqua:#14b8a6;
+  --school-orange:#ff6b4a;
+  --school-gold:#ffc233;
+  --school-blue:#0b4ea2;
+  --school-green:#1a8a3a;
+}
+
+/* Ambient colour and subtle motion on both login variants */
+body.lg-staff,
+body.lg-parent{
+  background:
+    radial-gradient(ellipse at 12% 12%,rgba(20,184,166,.14),transparent 34%),
+    radial-gradient(ellipse at 92% 88%,rgba(255,107,74,.13),transparent 32%),
+    #f2fbf9;
+}
+.lg-main{
+  overflow:hidden;
+  isolation:isolate;
+}
+.lg-main::before,
+.lg-main::after{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  pointer-events:none;
+  border-radius:50%;
+  filter:blur(1px);
+}
+.lg-main::before{
+  width:300px;height:300px;right:-135px;top:-125px;
+  background:radial-gradient(circle,rgba(255,194,51,.30),rgba(255,194,51,0) 70%);
+  animation:schoolFloat 13s ease-in-out infinite;
+}
+.lg-main::after{
+  width:340px;height:340px;left:-175px;bottom:-170px;
+  background:radial-gradient(circle,rgba(20,184,166,.22),rgba(20,184,166,0) 70%);
+  animation:schoolFloat 16s ease-in-out infinite reverse;
+}
+@keyframes schoolFloat{
+  0%,100%{transform:translate3d(0,0,0) scale(1)}
+  50%{transform:translate3d(18px,-22px,0) scale(1.08)}
+}
+
+/* A brighter school-colour panel with animated decorative glow */
+.lg-side{
+  background:
+    linear-gradient(145deg,rgba(3,31,38,.94),rgba(15,118,110,.88) 53%,rgba(255,107,74,.62)),
+    var(--img) center/cover no-repeat;
+}
+.lg-side::after{
+  content:"";
+  position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(circle at 82% 24%,rgba(255,194,51,.22),transparent 22%),
+    radial-gradient(circle at 12% 78%,rgba(20,184,166,.22),transparent 26%);
+}
+.lg-side .side-top,
+.lg-side .side-mid,
+.lg-side .side-bot{z-index:2}
+.lg-side .ring{border-color:var(--school-gold)}
+.lg-side .chip{box-shadow:0 8px 24px rgba(0,0,0,.10)}
+.lg-side .feat li{
+  transition:transform .28s ease,background .28s ease,border-color .28s ease;
+}
+.lg-side .feat li:hover{
+  transform:translateX(6px);
+  background:#ffffff25;
+  border-color:#ffffff55;
+}
+.lg-side .feat li:nth-child(1) .ic{background:var(--school-blue)!important}
+.lg-side .feat li:nth-child(2) .ic{background:var(--school-green)!important}
+.lg-side .feat li:nth-child(3) .ic{background:var(--school-orange)!important}
+.lg-side .feat li:nth-child(4) .ic{background:var(--school-teal)!important}
+.lg-side .feat li:nth-child(5) .ic{background:#7b2d8e!important}
+
+/* Main card: clean glass surface with a school-colour top accent */
+.lg-card{
+  overflow:hidden;
+  border:1px solid rgba(15,118,110,.15);
+  box-shadow:0 28px 75px rgba(4,54,58,.13),0 5px 18px rgba(4,54,58,.05);
+  transition:transform .3s ease,box-shadow .3s ease;
+}
+.lg-card::before{
+  content:"";
+  position:absolute;left:0;right:0;top:0;height:5px;
+  background:linear-gradient(90deg,var(--school-blue),var(--school-teal),var(--school-aqua),var(--school-gold),var(--school-orange));
+  background-size:220% 100%;
+  animation:schoolGradient 8s linear infinite;
+}
+@keyframes schoolGradient{to{background-position:220% 0}}
+.lg-card .badge{
+  background:linear-gradient(135deg,var(--school-teal),var(--school-aqua) 62%,var(--school-green));
+  box-shadow:0 13px 28px rgba(15,118,110,.25);
+}
+.lg-card h1{color:#12343a}
+.lg-card .sub{line-height:1.65}
+.lg-card label.lbl{color:#526c70}
+.fld input{
+  border-color:#d8e9e5;
+  background:linear-gradient(180deg,#fff,#fbfefd);
+}
+.fld input:focus{
+  border-color:var(--school-teal);
+  box-shadow:0 0 0 4px rgba(20,184,166,.15),0 7px 18px rgba(15,118,110,.07);
+}
+.fld>svg{color:var(--school-teal)}
+.fld .eye{background:#e9f6f3;color:var(--school-teal)}
+.go{
+  background:linear-gradient(105deg,var(--school-teal),var(--school-aqua) 58%,var(--school-green));
+  box-shadow:0 13px 26px rgba(15,118,110,.24);
+}
+.go:hover{box-shadow:0 17px 34px rgba(15,118,110,.31)}
+.secure{
+  background:linear-gradient(105deg,#eef8f5,#fff8ed);
+  border:1px solid #e3efeb;
+}
+.back{color:var(--school-teal)}
+.back:hover{color:var(--school-orange)}
+
+/* Staff/Admin role switch reflects the school's blue and orange accents */
+.lg-staff .lg-card[data-role=staff]{--a1:#0f766e;--a2:#14b8a6}
+.lg-staff .lg-card[data-role=admin]{--a1:#0b4ea2;--a2:#ff6b4a}
+.lg-staff .roles{
+  background:linear-gradient(110deg,#edf8f5,#fff8ef);
+  border-color:#dcebe7;
+}
+.lg-staff .roles .ind{
+  background:linear-gradient(120deg,var(--a1),var(--a2));
+}
+.lg-staff .roles label{min-height:44px}
+.lg-staff .roles label:hover{color:var(--school-orange)}
+.lg-staff .roles input:checked+label:hover{color:#fff}
+
+/* Parent portal: retain the current layout, add matching colour accents */
+.lg-parent .lg-card::before{
+  background:linear-gradient(90deg,var(--school-blue),var(--school-teal),var(--school-aqua),var(--school-gold),var(--school-orange));
+  background-size:220% 100%;
+}
+.lg-parent .parent-kicker{color:var(--school-blue)}
+.lg-parent .parent-lock{background:#eaf6f4;color:var(--school-teal)}
+.lg-parent .badge{
+  background:linear-gradient(135deg,var(--school-blue),var(--school-teal),var(--school-aqua));
+}
+.lg-parent .go{
+  background:linear-gradient(105deg,var(--school-blue),var(--school-teal) 58%,var(--school-aqua));
+}
+.lg-parent .go:hover{box-shadow:0 17px 34px rgba(11,78,162,.25)}
+.lg-parent .back{color:var(--school-blue)}
+.lg-parent .back:hover{color:var(--school-orange)}
+.lg-parent .lg-side{
+  background:
+    linear-gradient(145deg,rgba(3,31,38,.91),rgba(15,118,110,.83) 54%,rgba(255,107,74,.55)),
+    var(--img) center/cover no-repeat;
+}
+.lg-parent .lg-side .feat li:nth-child(1) .ic{background:var(--school-blue)!important}
+.lg-parent .lg-side .feat li:nth-child(2) .ic{background:var(--school-green)!important}
+.lg-parent .lg-side .feat li:nth-child(3) .ic{background:var(--school-orange)!important}
+.lg-parent .lg-side .feat li:nth-child(4) .ic{background:var(--school-teal)!important}
+
+/* Mobile: preserve readable spacing and add the same branded glow */
+@media(max-width:900px){
+  .lg-main::before{width:220px;height:220px;right:-100px;top:110px}
+  .lg-main::after{width:250px;height:250px;left:-130px;bottom:-120px}
+  .lg-staff .lg-main{
+    background:
+      radial-gradient(ellipse at 88% 12%,rgba(255,194,51,.28),transparent 34%),
+      linear-gradient(155deg,#0f766e 0,#073d42 218px,#f2fbf9 219px);
+  }
+  .lg-parent .lg-main{
+    background:
+      radial-gradient(ellipse at 88% 12%,rgba(255,194,51,.25),transparent 34%),
+      linear-gradient(155deg,#0f766e 0,#073d42 218px,#f2fbf9 219px);
+  }
+  .lg-card{position:relative}
+}
+@media(prefers-reduced-motion:reduce){
+  .lg-main::before,.lg-main::after,.lg-card::before{animation:none!important}
+  .lg-side .feat li{transition:none!important}
+}
