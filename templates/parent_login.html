@@ -2,8 +2,8 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0f766e">
 <title>Parent Sign in · {{ SCHOOL }}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Telugu:wght@700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{{ url_for('static', filename='login.css', v='2') }}"></head>
-<body class="lg">
+<link rel="stylesheet" href="{{ url_for('static', filename='login.css', v='3') }}"></head>
+<body class="lg lg-parent">
 {% import "_art.html" as art %}{{ art.sprite() }}
 <div class="lg-wrap">
 
@@ -12,8 +12,8 @@
     <div class="side-top"><div class="ring">{% if has_logo %}<img src="{{ url_for('static', filename='logo.png', v=logo_v) }}" alt="">{% else %}🌱{% endif %}</div>
       <div><b>R K LITTLE BUDS</b><small>(E.M) High School</small></div></div>
     <div class="side-mid">
-      <span class="chip"><svg><use href="#i-user" width="100%" height="100%"/></svg>Parent portal</span>
-      <h2>Stay close to your child's school life, <em>anytime, anywhere</em>.</h2>
+      <span class="chip"><svg><use href="#i-user" width="100%" height="100%"/></svg>Secure parent portal</span>
+      <h2>Your child’s school journey, <em>all in one place.</em></h2>
       <ul class="feat">
         <li><span class="ic" style="background:#ff6b4a"><svg><use href="#i-trophy" width="100%" height="100%"/></svg></span>Marks, exams &amp; report cards</li>
         <li><span class="ic" style="background:#16a34a"><svg><use href="#i-cal" width="100%" height="100%"/></svg></span>Daily attendance</li>
@@ -26,9 +26,9 @@
   <main class="lg-main">
     <div class="mob-brand"><div class="ring">{% if has_logo %}<img src="{{ url_for('static', filename='logo.png', v=logo_v) }}" alt="">{% else %}🌱{% endif %}</div><div><b>R K LITTLE BUDS</b><small>(E.M) High School</small></div></div>
     <div class="lg-card" id="card" data-role="parent">
-      <div class="badge"><svg><use href="#i-user" width="100%" height="100%"/></svg></div>
+      <div class="parent-card-top"><span class="parent-kicker">PARENT &amp; GUARDIAN ACCESS</span><span class="parent-lock">🔒 Secure login</span></div><div class="badge"><svg><use href="#i-user" width="100%" height="100%"/></svg></div>
       <h1>Parent sign in</h1>
-      <p class="sub">See your child's marks, attendance, fees and school notices.</p>
+      <p class="sub">Sign in to follow marks, attendance, fees and important school updates.</p>
 
       <form method="post" id="lf" autocomplete="on">
         {% for msg in get_flashed_messages() %}<div class="alert" role="alert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg><span>{{ msg }}</span></div>{% endfor %}
@@ -44,7 +44,7 @@
       </form>
 
       <div class="secure"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span>Private area. Only you can see your child's details. Never share your password.</span></div>
-      <p class="help">Forgot your password? <b>Contact the school office</b> to reset it.</p>
+      <p class="parent-support">Need help signing in? The school office can assist with password resets.</p><p class="help">Forgot your password? <b>Contact the school office</b> to reset it.</p>
       <div style="text-align:center"><a class="back" href="{{ url_for('home') }}">← Back to school website</a></div>
     </div>
     <p class="copy">© {{ today[:4] }} {{ SCHOOL }}. For parents &amp; guardians.</p>
