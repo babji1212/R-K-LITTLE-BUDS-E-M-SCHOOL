@@ -121,10 +121,16 @@ play()})();
 <section id="teachers"><div class="w">
   <span class="eye">Meet our team</span><h2 data-te="మా ఉపాధ్యాయులు">Our Teachers</h2><p class="s">Choose a class to see the teachers who guide it.</p>
   <div class="chipbar"><button class="cc on" data-c="">All classes</button>{% for c in classes %}<button class="cc" data-c="{{ c }}">{{ c }}</button>{% endfor %}</div>
-  <div class="teacher-track" id="teacherTrack" aria-label="Teachers for selected class">{% for t in teachers %}<div class="c tc" data-cl="{{ t.classes|join('|') }}">
-    <div class="av">{% if t.photo %}<img src="{{ (t.photo)|media_url }}" alt="{{ t.name }}">{% else %}{{ t.name[:1] }}{% endif %}</div>
-    <h3>{{ t.name }}</h3><div class="sj">{{ t.subject }}</div>{% if t.qual %}<p>{{ t.qual }}</p>{% endif %}
-    {% if t.classes %}<div class="cl">{% for c in t.classes %}<span>{{ c }}</span>{% endfor %}</div>{% endif %}</div>{% endfor %}</div></div>
+  <div class="teacher-carousel" aria-label="Browse teachers">
+    <button class="teacher-arrow teacher-prev" type="button" aria-label="Scroll to previous teachers" title="Previous teachers">&#8249;</button>
+    <div class="teacher-track" id="teacherTrack" aria-label="Teachers for selected class">{% for t in teachers %}<article class="c tc" data-cl="{{ t.classes|join('|') }}">
+      <div class="av">{% if t.photo %}<img src="{{ (t.photo)|media_url }}" alt="{{ t.name }}" loading="lazy">{% else %}<span>{{ t.name[:1] }}</span>{% endif %}</div>
+      <div class="teacher-info"><h3>{{ t.name }}</h3><div class="sj">{{ t.subject }}</div>{% if t.qual %}<p>{{ t.qual }}</p>{% endif %}
+      {% if t.classes %}<div class="cl">{% for c in t.classes %}<span>{{ c }}</span>{% endfor %}</div>{% endif %}</div>
+    </article>{% endfor %}</div>
+    <button class="teacher-arrow teacher-next" type="button" aria-label="Scroll to next teachers" title="Next teachers">&#8250;</button>
+  </div>
+  <div class="teacher-scroll-note"><span>Swipe or use the arrows to meet all our teachers</span><span aria-hidden="true">&#8594;</span></div>
   <p class="s" id="tnone" hidden style="margin:26px auto 0">No teachers are listed for this class yet.</p>
 </div></section>
 {% endif %}
@@ -246,6 +252,13 @@ document.querySelectorAll('.cc').forEach(b=>b.addEventListener('click',()=>{
  const none=document.getElementById('tnone');if(none)none.hidden=n>0;
  const track=document.getElementById('teacherTrack');if(track){track.scrollLeft=0;track.scrollIntoView({behavior:'smooth',block:'start'});}
 }));
+const teacherTrack=document.getElementById('teacherTrack');
+if(teacherTrack){
+  const prev=document.querySelector('.teacher-prev'),next=document.querySelector('.teacher-next');
+  const scrollTeachers=(dir)=>teacherTrack.scrollBy({left:dir*Math.max(280,teacherTrack.clientWidth*.78),behavior:'smooth'});
+  if(prev)prev.addEventListener('click',()=>scrollTeachers(-1));
+  if(next)next.addEventListener('click',()=>scrollTeachers(1));
+}
 const nl=[...document.querySelectorAll('nav a.ni')],nm={};nl.forEach(a=>nm[a.getAttribute('href').slice(1)]=a);
 const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){nl.forEach(l=>l.classList.remove('on'));if(nm[e.target.id])nm[e.target.id].classList.add('on')}}),{rootMargin:'-35% 0px -60% 0px'});
 Object.keys(nm).forEach(id=>{const el=document.getElementById(id);if(el)spy.observe(el)});
